@@ -151,8 +151,8 @@ function OmniCC_OnUpdate()
 	-- only run every 0.1 seconds
 	if (this.tick or .1) > GetTime() then return else this.tick = GetTime() + .1 end
 
-	if this.start < GetTime() then
-		local remain = this.duration - (GetTime() - this.start);
+	if this.start < GetTime() + 2^31 / 1000 then
+		local remain = min(this.duration - (GetTime() - this.start), this.duration - 0.01);
 
 		if remain >= 0 and this.icon:IsVisible()then
 			local time = GetFormattedTime( remain );
